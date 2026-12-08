@@ -673,11 +673,20 @@
     var hovered = null; // entry the pointer is over
     var dragDepth = 0;
     function distributeFiles(files) { // page resolver, see planFiles
+        var confirms = []; // [entry, files]: several files for one row arm a
+                           // single chip; re-arming per file would drop the
+                           // earlier ones from the pending set
         planFiles(files).forEach(function (p) {
             if (p.kind === 'new') newEntry(p.file);
-            else if (p.kind === 'confirm') gestureOnEntry(p.entry, [p.file]);
+            else if (p.kind === 'confirm') {
+                for (var i = 0; i < confirms.length; i++) {
+                    if (confirms[i][0] === p.entry) { confirms[i][1].push(p.file); return; }
+                }
+                confirms.push([p.entry, [p.file]]);
+            }
             else handleDroppedFile(p.entry, p.file);
         });
+        confirms.forEach(function (c) { gestureOnEntry(c[0], c[1]); });
     }
     function plannedRow(plan) { // replacing a row beats an empty row for the hint
         var row = null;
@@ -823,7 +832,7 @@
         chip.className = 'replace-chip';
         var label = document.createElement('span');
         label.textContent = (files[0].name || 'pasted file') +
-            (files.length > 1 ? ' +' + (files.length - 1) + ' more' : '') + ':';
+            (files.length > 1 ? ' + ' + (files.length - 1) + ' more' : '') + ':';
         chip.appendChild(label);
         [['replace', 'Replace', 'btn btn-sm btn-primary'],
          ['add', 'Add as new', 'btn btn-sm btn-secondary'],
