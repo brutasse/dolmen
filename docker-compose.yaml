@@ -4,14 +4,14 @@
 # the matching app configs/example.yaml.
 services:
   s3mock:
-    image: adobe/s3mock:5.2.3
+    image: adobe/s3mock:5.2.3@sha256:ab01a6946750f451ca215a47e91030695b260e4003b8a5a6201d25029b8fca92
     ports:
       - "127.0.0.1:9090:9090"
     environment:
       COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: gists
 
   dex:
-    image: dexidp/dex:v2.46.1
+    image: dexidp/dex:v2.46.1@sha256:65b72ca0f4b0bf6d4ada84ec21da8851782563404ac7b8f926923d27ceced9ab
     command: ["dex", "serve", "/dex-config.yaml"]
     ports:
       - "127.0.0.1:5556:5556"
