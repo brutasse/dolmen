@@ -3,7 +3,7 @@
 # plus the CA certs distroless ships (OIDC and S3 are HTTPS). The build
 # stage runs on the builder's own platform and cross-compiles via GOARCH
 # (TARGETARCH), so multi-arch images need no emulation.
-FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS build
 
 ARG TARGETARCH
 ARG VERSION
